@@ -7,3 +7,5 @@ import WhitneyLean.HalfLine
 import WhitneyLean.Alternation
 import WhitneyLean.ThirdCore
 import WhitneyLean.Third
+import WhitneyLean.Contacts
+import WhitneyLean.Chord

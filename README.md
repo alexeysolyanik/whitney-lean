@@ -8,13 +8,13 @@ where `f` is a real continuous function on `I`, `E_{n-1}(f; I)` is the error of
 its best uniform approximation by polynomials of degree at most `n - 1`, and
 `ω_n(f; I)` is its `n`th modulus of continuity on the whole set `I`.
 
-The main result so far is the bound for the third constant of the interval
+The main results so far are two bounds for the third constant of the interval,
 
-    W 3 ≤ 2 / 3,
+    W 3 ≤ 2 / 3    and    W 3 ≤ 239 / 360 = 2/3 - 1/360,
 
-that is, `E_2(f) ≤ (2/3) ω_3(f)` for every continuous function `f` on `[0, 1]`
-(A. Solyanik, *On the third Whitney constant*, 2026). It is proved from the
-definitions (`W_three_le` in `WhitneyLean/Third.lean`).
+that is, `E_2(f) ≤ (239/360) ω_3(f)` for every continuous function `f` on `[0, 1]`.
+Both are proved from the definitions (`W_three_le` in `WhitneyLean/Third.lean` and
+`Chord.W_three_le` in `WhitneyLean/Chord.lean`).
 
 **The finiteness of the constants for every order (Whitney's Theorem 1) is not
 proved here.**
@@ -51,6 +51,10 @@ they are finite.
   degree less than `n` on a compact set takes the values `a` and `-a` alternately at
   `n + 1` points.
 * `W_three_le`: `W 3 ≤ 2/3`. Hence also `WStar_three_le`: `WStar 3 ≤ 2/3`.
+* `Contacts.bound_iff`: a number bounds `W 3` if and only if it bounds the deviation of all
+  normalized functions with four alternating contacts.
+* `Chord.dyadic_chord`: the convexity estimate for the values at `p, 2p, 4p, …`.
+* `Chord.W_three_le`: `W 3 ≤ 239/360`.
 
 ## Checking
 

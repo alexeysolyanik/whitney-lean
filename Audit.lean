@@ -14,3 +14,8 @@ import WhitneyLean
 #print axioms Whitney.exists_best_polynomial
 #print axioms Whitney.W_three_le
 #print axioms Whitney.WStar_three_le
+#print axioms Whitney.Contacts.transfer
+#print axioms Whitney.Contacts.bound_iff
+#print axioms Whitney.Chord.dyadic_chord
+#print axioms Whitney.Chord.no_four_contacts
+#print axioms Whitney.Chord.W_three_le
