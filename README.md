@@ -79,6 +79,8 @@ Version 0.1.0 is archived on Zenodo: A. Solyanik, *A Lean 4 formalization of the
 * H. Whitney, *On functions with bounded nth differences*, J. Math. Pures Appl. (9) 36 (1957), 67–95.
 * A. Solyanik, *On the third Whitney constant*, Zenodo (2026),
   [doi:10.5281/zenodo.25446132](https://doi.org/10.5281/zenodo.25446132).
+* A. Solyanik, *An Improved Upper Bound for the Third Whitney Constant*, Zenodo (2026),
+  [doi:10.5281/zenodo.25699634](https://doi.org/10.5281/zenodo.25699634). The bound `239/360`.
 * A. Solyanik, *All Whitney constants W_n are bounded by W_3, and W_3 < 2/3*,
   Zenodo (2026), [doi:10.5281/zenodo.25567195](https://doi.org/10.5281/zenodo.25567195).
 
