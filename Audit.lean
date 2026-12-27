@@ -1,0 +1,9 @@
+import WhitneyLean
+
+#print axioms Whitney.diff_polynomial
+#print axioms Whitney.modulus_comp_affine
+#print axioms Whitney.bestApprox_comp_affine
+#print axioms Whitney.isWhitneyBound_whitneyConst
+#print axioms Whitney.whitneyConst_Icc
+#print axioms Whitney.whitneyConst_Ici
+#print axioms Whitney.whitneyConst_one
