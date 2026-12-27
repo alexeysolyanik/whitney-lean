@@ -64,6 +64,12 @@ The last command lists the axioms used. They are the standard ones: `propext`,
 `Classical.choice` and `Quot.sound`. The versions of Lean and Mathlib are fixed
 in `lean-toolchain` and `lakefile.toml` (4.37.1).
 
+## Citation
+
+Version 0.1.0 is archived on Zenodo: A. Solyanik, *A Lean 4 formalization of the bound
+2/3 for the third Whitney constant*, 2026,
+[doi:10.5281/zenodo.25697945](https://doi.org/10.5281/zenodo.25697945).
+
 ## References
 
 * H. Whitney, *On functions with bounded nth differences*, J. Math. Pures Appl. (9) 36 (1957), 67–95.
