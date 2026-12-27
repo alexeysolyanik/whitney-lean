@@ -8,8 +8,10 @@ where `f` is a real continuous function on `I`, `E_{n-1}(f; I)` is the error of
 its best uniform approximation by polynomials of degree at most `n - 1`, and
 `ω_n(f; I)` is its `n`th modulus of continuity on the whole set `I`.
 
-This is an early version. It contains the definitions and their elementary
-properties. **Whitney's theorem itself is not proved here.**
+This is an early version. It contains the definitions, their elementary
+properties and Whitney's comparison of the constants of the line, the half-line
+and the interval. **The finiteness of the constants (Whitney's Theorem 1) is not
+proved here.**
 
 ## Definitions
 
@@ -36,6 +38,8 @@ they are finite.
   for all bounded intervals, and the same for all half-lines.
 * `whitneyConst_one`: the first constant is `1/2` on every set with at least two
   points. In particular `W 1 = WStar 1 = WLine 1 = 1/2`.
+* `WStar_le_W`, `WLine_le_WStar`: Whitney's Theorem 2, `WLine n ≤ WStar n ≤ W n` for
+  every `n`. The proof is by compactness and does not use the finiteness of the constants.
 
 ## Checking
 

@@ -7,3 +7,6 @@ import WhitneyLean
 #print axioms Whitney.whitneyConst_Icc
 #print axioms Whitney.whitneyConst_Ici
 #print axioms Whitney.whitneyConst_one
+#print axioms Whitney.exists_polynomial_iUnion
+#print axioms Whitney.WStar_le_W
+#print axioms Whitney.WLine_le_WStar
