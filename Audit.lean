@@ -10,3 +10,7 @@ import WhitneyLean
 #print axioms Whitney.exists_polynomial_iUnion
 #print axioms Whitney.WStar_le_W
 #print axioms Whitney.WLine_le_WStar
+#print axioms Whitney.alternation
+#print axioms Whitney.exists_best_polynomial
+#print axioms Whitney.W_three_le
+#print axioms Whitney.WStar_three_le

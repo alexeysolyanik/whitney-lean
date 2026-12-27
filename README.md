@@ -8,9 +8,15 @@ where `f` is a real continuous function on `I`, `E_{n-1}(f; I)` is the error of
 its best uniform approximation by polynomials of degree at most `n - 1`, and
 `ω_n(f; I)` is its `n`th modulus of continuity on the whole set `I`.
 
-This is an early version. It contains the definitions, their elementary
-properties and Whitney's comparison of the constants of the line, the half-line
-and the interval. **The finiteness of the constants (Whitney's Theorem 1) is not
+The main result so far is the bound for the third constant of the interval
+
+    W 3 ≤ 2 / 3,
+
+that is, `E_2(f) ≤ (2/3) ω_3(f)` for every continuous function `f` on `[0, 1]`
+(A. Solyanik, *On the third Whitney constant*, 2026). It is proved from the
+definitions (`W_three_le` in `WhitneyLean/Third.lean`).
+
+**The finiteness of the constants for every order (Whitney's Theorem 1) is not
 proved here.**
 
 ## Definitions
@@ -40,6 +46,11 @@ they are finite.
   points. In particular `W 1 = WStar 1 = WLine 1 = 1/2`.
 * `WStar_le_W`, `WLine_le_WStar`: Whitney's Theorem 2, `WLine n ≤ WStar n ≤ W n` for
   every `n`. The proof is by compactness and does not use the finiteness of the constants.
+* `exists_best_polynomial`: a polynomial of best approximation exists on `[0, 1]`.
+* `alternation`: Chebyshev's theorem. The error of best approximation by polynomials of
+  degree less than `n` on a compact set takes the values `a` and `-a` alternately at
+  `n + 1` points.
+* `W_three_le`: `W 3 ≤ 2/3`. Hence also `WStar_three_le`: `WStar 3 ≤ 2/3`.
 
 ## Checking
 
@@ -56,6 +67,8 @@ in `lean-toolchain` and `lakefile.toml` (4.37.1).
 ## References
 
 * H. Whitney, *On functions with bounded nth differences*, J. Math. Pures Appl. (9) 36 (1957), 67–95.
+* A. Solyanik, *On the third Whitney constant*, Zenodo (2026),
+  [doi:10.5281/zenodo.25446132](https://doi.org/10.5281/zenodo.25446132).
 * A. Solyanik, *All Whitney constants W_n are bounded by W_3, and W_3 < 2/3*,
   Zenodo (2026), [doi:10.5281/zenodo.25567195](https://doi.org/10.5281/zenodo.25567195).
 

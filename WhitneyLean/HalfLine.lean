@@ -23,12 +23,12 @@ namespace Whitney
 
 variable {n : ℕ} {f : ℝ → ℝ} {K : ℝ≥0∞}
 
-/-- Compactness: if `f` is within `r` of a polynomial of degree less than `n` on every
-set of an increasing sequence, then one polynomial works on the union. -/
-theorem exists_polynomial_iUnion {I : ℕ → Set ℝ} (hI : Monotone I) {v : Fin n → ℝ}
-    (hv : Function.Injective v) (hv0 : ∀ i, v i ∈ I 0) {r : ℝ}
-    (h : ∀ N, ∃ P : ℝ[X], P.degree < n ∧ ∀ x ∈ I N, |f x - P.eval x| ≤ r) :
-    ∃ P : ℝ[X], P.degree < n ∧ ∀ x ∈ ⋃ N, I N, |f x - P.eval x| ≤ r := by
+/-- Compactness: if on every set `I N` of an increasing sequence `f` is within `r N` of a
+polynomial of degree less than `n`, and `r` decreases, then one polynomial serves for all `N`. -/
+theorem exists_polynomial_of_antitone {I : ℕ → Set ℝ} {r : ℕ → ℝ} (hI : Monotone I)
+    (hr : Antitone r) {v : Fin n → ℝ} (hv : Function.Injective v) (hv0 : ∀ i, v i ∈ I 0)
+    (h : ∀ N, ∃ P : ℝ[X], P.degree < n ∧ ∀ x ∈ I N, |f x - P.eval x| ≤ r N) :
+    ∃ P : ℝ[X], P.degree < n ∧ ∀ N, ∀ x ∈ I N, |f x - P.eval x| ≤ r N := by
   -- the polynomial with the values `c i` at the nodes `v i`
   let L : (Fin n → ℝ) → ℝ[X] := fun c => Lagrange.interpolate Finset.univ v c
   have hLdeg : ∀ c, (L c).degree < n := fun c =>
@@ -37,7 +37,8 @@ theorem exists_polynomial_iUnion {I : ℕ → Set ℝ} (hI : Monotone I) {v : Fi
     simp only [L, Lagrange.interpolate_apply, eval_finsetSum, eval_mul, eval_C]
     fun_prop
   -- the admissible values at the nodes for the set `I N`
-  let S : ℕ → Set (Fin n → ℝ) := fun N => {c | ∀ x ∈ I N, |f x - (L c).eval x| ≤ r}
+  let S : ℕ → Set (Fin n → ℝ) := fun N => 
+    {c | ∀ x ∈ I N, |f x - (L c).eval x| ≤ r N}
   have hSclosed : ∀ N, IsClosed (S N) := fun N => by
     simp only [S, Set.ofPred_forall]
     refine isClosed_iInter fun x => isClosed_iInter fun _ => ?_
@@ -51,7 +52,7 @@ theorem exists_polynomial_iUnion {I : ℕ → Set ℝ} (hI : Monotone I) {v : Fi
     exact hPx x hx
   have hS0 : IsCompact (S 0) := by
     refine IsCompact.of_isClosed_subset
-      (isCompact_univ_pi fun i => isCompact_Icc (a := f (v i) - r) (b := f (v i) + r))
+      (isCompact_univ_pi fun i => isCompact_Icc (a := f (v i) - r 0) (b := f (v i) + r 0))
       (hSclosed 0) fun c hc i _ => ?_
     have h1 := hc (v i) (hv0 i)
     have h2 : (L c).eval (v i) = c i :=
@@ -59,10 +60,18 @@ theorem exists_polynomial_iUnion {I : ℕ → Set ℝ} (hI : Monotone I) {v : Fi
     rw [h2, abs_le] at h1
     exact ⟨by linarith [h1.2], by linarith [h1.1]⟩
   obtain ⟨c, hc⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed S
-    (fun N _ hc x hx => hc x (hI N.le_succ hx)) hSne hS0 hSclosed
-  refine ⟨L c, hLdeg c, fun x hx => ?_⟩
+    (fun N _ hc x hx => (hc x (hI N.le_succ hx)).trans (hr N.le_succ)) hSne hS0 hSclosed
+  exact ⟨L c, hLdeg c, fun N => Set.mem_iInter.mp hc N⟩
+
+/-- The same with one bound `r`: one polynomial works on the union. -/
+theorem exists_polynomial_iUnion {I : ℕ → Set ℝ} (hI : Monotone I) {v : Fin n → ℝ}
+    (hv : Function.Injective v) (hv0 : ∀ i, v i ∈ I 0) {r : ℝ}
+    (h : ∀ N, ∃ P : ℝ[X], P.degree < n ∧ ∀ x ∈ I N, |f x - P.eval x| ≤ r) :
+    ∃ P : ℝ[X], P.degree < n ∧ ∀ x ∈ ⋃ N, I N, |f x - P.eval x| ≤ r := by
+  obtain ⟨P, hP, hPx⟩ := exists_polynomial_of_antitone hI (antitone_const (c := r)) hv hv0 h
+  refine ⟨P, hP, fun x hx => ?_⟩
   obtain ⟨N, hN⟩ := Set.mem_iUnion.mp hx
-  exact Set.mem_iInter.mp hc N x hN
+  exact hPx N x hN
 
 /-- A constant admissible on every set of an increasing sequence is admissible on the union. -/
 theorem IsWhitneyBound.iUnion {I : ℕ → Set ℝ} (hI : Monotone I) {v : Fin n → ℝ}
