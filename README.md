@@ -153,7 +153,8 @@ Install [elan](https://github.com/leanprover/elan) and run
 The last two commands list the axioms used. They are the standard ones: `propext`,
 `Classical.choice` and `Quot.sound`. `AuditKryakin.lean` also follows the dependencies
 of every declaration of the library `Kryakin` down to the axioms. The versions of Lean
-and Mathlib are fixed in `lean-toolchain` and `lakefile.toml` (4.37.1).
+and Mathlib are fixed in `lean-toolchain` and `lakefile.toml` (4.37.1). The checks
+made before publication are listed in [VERIFICATION.md](VERIFICATION.md).
 
 The library `Kryakin` takes about seven minutes on a laptop with six threads and needs
 about 11 GB of memory for the largest file. With less memory run
