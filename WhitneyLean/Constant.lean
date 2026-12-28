@@ -14,7 +14,9 @@ for all continuous `f` on `I` with `ω_n(f; I) < ∞`. Whitney's three cases are
 * `WStar n`  the half-line `[0, ∞)`, Whitney's `K_n^*` (Beurling's constant);
 * `WLine n`  the whole line, Whitney's `K_n^{**}`.
 
-Finiteness of these constants is Whitney's theorem. It is not proved here.
+Finiteness of these constants is Whitney's theorem. It is not proved in this
+library. The library `Kryakin` proves `W n ≤ 1` for every positive `n`
+(`Whitney.Kryakin.sendov_first`).
 -/
 
 open scoped ENNReal
